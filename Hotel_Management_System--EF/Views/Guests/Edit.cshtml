@@ -1,0 +1,148 @@
+﻿@model Hotel_Management_System__EF.Models.ViewModels.GuestViewModel
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+@using (Html.BeginForm("Edit", "Guests", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken();
+    <div class="row">
+        <div class="col-6">
+            <h2 class="display-1 fa fa-plus-circle me-1 btn btn-outline-success" style="font-weight:bold;">Edit Guest</h2>
+            @Html.HiddenFor(x => x.GuestId)
+            @Html.HiddenFor(x => x.Picture)
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.GuestName, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.GuestName, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.GuestName, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.Phone, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.Phone, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.Phone, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.Email, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.Email, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.Email, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.Address, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.Address, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.Address, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.CheckInDate, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.CheckInDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.CheckInDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.PaymentMethod, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.PaymentMethod, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.PaymentMethod, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.Status, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.Status, new { @class = "form-control" })
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.Status, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.Confirm, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    <div class="form-check">
+                        @Html.CheckBoxFor(x => x.Confirm)
+                    </div>
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.Confirm, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <div class="row mb-2">
+                @Html.LabelFor(x => x.PictureFile, htmlAttributes: new { @class = "col-form-label col-3" })
+                <div class="col-7">
+                    @Html.TextBoxFor(x => x.PictureFile, new { @class = "form-control mb-1", @type = "file" })
+                    <img src="@Model.Picture" width="30" style="border-radius:8px;" />
+                </div>
+                <div class="col-2">
+                    @Html.ValidationMessageFor(x => x.PictureFile, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            @*<div class="row mb-2">
+            @Html.LabelFor(x => x.PictureFile, new { @class = "col-form-label col-3" })
+            <div class="col-7">
+                @Html.TextBoxFor(x => x.PictureFile, new { @class = "form-control", @type = "file" })
+            </div>
+            <div class="col-2">
+                @Html.ValidationMessageFor(x => x.PictureFile, "", new { @class = "text-danger" })
+            </div>
+        </div>*@
+
+            @*<div class="row mb-2">
+            @Html.LabelFor(x => x.PictureFile, new { @class = "col-form-label col-3" })
+            <div class="col-7">
+                <input type="file" name="PictureFile" class="form-control" />
+            </div>
+            <div class="col-2">
+                <span class="field-validation-error text-danger" data-valmsg-for="PictureFile"></span>
+            </div>
+        </div>*@
+
+        </div>
+        <div class="col-6">
+            <h2 class="display-6 fa fa-plus-circle me-1 btn btn-outline-danger d-flex-6 justify-content-end" style="font-weight:bold;">Rooms</h2>
+            <div class="d-flex justify-content-end mb-3">
+                <a href="#" id="btnPlus" class="btn btn-primary"><i class="fa fa-plus-circle"></i> </a>
+            </div>
+            @*<div id="container">
+            @Html.Action("AddNewRoom", "Guests")
+        </div>*@
+        <div id="container">
+            @foreach (var tid in Model.RoomList)
+            {
+
+                @Html.Action("AddNewRoom", "Guests", new { id = tid })
+               
+            }
+        </div>
+        </div>
+    </div>
+    <div class="d-flex justify-content-end">
+        <input type="submit" value="Update Data" class="btn btn-success" />
+    </div>
+}
+
+<div>
+    <a href="@Url.Action("Index","Guests")" class="btn btn-danger btn-lg"><i class="fa fa-arrow-circle-left"></i> Back To List</a>
+</div>

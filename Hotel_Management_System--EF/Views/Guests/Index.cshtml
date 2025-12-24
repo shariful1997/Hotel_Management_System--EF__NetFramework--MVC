@@ -1,0 +1,98 @@
+﻿@model PagedList.IPagedList<Hotel_Management_System__EF.Models.Guest>
+    @using PagedList.Mvc;
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+<h2 class="display-4">Guest Information</h2>
+<div class="d-flex justify-content-md-between mb-3">
+    <div>
+        <a href="@Url.Action("Create","Guests")" class="btn btn-outline-success btn-m">
+            <i class="fa fa-plus-circle me-1 btn btn-success"></i> Add New Guest
+        </a>
+    </div>
+    @using (Html.BeginForm("Index", "Guests", FormMethod.Get))
+    {
+        <div class="mb-3 d-flex justify-content-end">
+            <input type="text" name="searchString" value="@ViewBag.CurrentFilter"
+                   class="form-control me-2" placeholder="Search Guest..." style="width:250px;" />
+            <button type="submit" class="btn btn-primary">
+                <i class="fa fa-search me-1"></i> Search
+            </button>
+        </div>
+    }
+
+</div>
+@*<div class="d-flex justify-content-end mb-2">
+    <a href="@Url.Action("Create","Guests")" id="btnCreate" class="btn btn-primary btn-sm"><i class="fa fa-plus-circle"></i> Add New Guest</a>
+</div>*@
+
+<div>
+    @foreach (var guest in Model)
+     {
+        <div class="card mb-2">
+            <div class="card-header d-flex justify-content-between">
+
+                <div>
+                    <img src="@guest.Picture" width="30" style="border-radius:8px;" />
+                    <label class="me-2"><b> Guest : </b>@Html.DisplayFor(x => guest.GuestName)</label>
+                    <label class="me-2"><b> Phone : </b>@Html.DisplayFor(x => guest.Phone)</label>
+                    <label class="me-2"><b> Email : </b>@Html.DisplayFor(x => guest.Email)</label>
+                    <label class="me-2"><b> Address : </b>@Html.DisplayFor(x => guest.Address)</label>
+                    <label class="me-2"><b> CheckInDate : </b>@Html.DisplayFor(x => guest.CheckInDate)</label>
+                    <label class="me-2"><b> PaymentMethod : </b>@Html.DisplayFor(x => guest.PaymentMethod)</label>
+                    <label class="me-2"><b> Status : </b>@Html.DisplayFor(x => guest.Status)</label>
+                    <label class="me-2"><b> Confirm : </b>@Html.DisplayFor(x => guest.Confirm)</label>
+                </div>
+                <div>
+                    <a href="@Url.Action("Edit", "Guests", new {id=guest.GuestId})" id="btnEdit" class="btn btn-success btn-lg "><i class="fa fa-pencil"></i> </a>
+                    <a href="@Url.Action("Delete", "Guests", new {id=guest.GuestId})" id="btnDelete" class="btn btn-danger btn-lg"><i class="fa fa-trash"></i> </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th>Room Id</th>
+                            <th>Room Type</th>
+                            <th>IsAvailable?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in guest.booking)
+                         {
+                            <tr>
+                                <td>@Html.DisplayFor(x => item.Room.RoomId)</td>
+                                <td>@Html.DisplayFor(x => item.Room.RoomType)</td>
+                                <td>@Html.DisplayFor(x => item.Room.IsAvailable)</td>
+                            </tr>
+                         }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+     }
+</div>
+<div class="text-end mt-3">
+    <div class="d-inline-flex align-items-end">
+        <span class="me-sm-2 fw-bold btn btn-outline-success">Page -</span>
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page, searchString = ViewBag.SearchString }),
+     new PagedListRenderOptions
+     {
+         DisplayLinkToFirstPage = PagedListDisplayMode.Never,
+         DisplayLinkToLastPage = PagedListDisplayMode.Never,
+         DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+         DisplayLinkToNextPage = PagedListDisplayMode.Always,
+         DisplayLinkToIndividualPages = true,
+         MaximumPageNumbersToDisplay = 5,
+         UlElementClasses = new[] { "pagination mb-0 justify-content-center" },
+         LiElementClasses = new[] { "page-item me-2" }
+
+     })
+
+    </div>
+</div>
+
